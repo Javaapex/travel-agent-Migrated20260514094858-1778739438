@@ -12,6 +12,7 @@ import javax.annotation.Nonnull;
 public class TravelAgentPlugin implements Plugin<Project> {
     @Override
     public void apply(@Nonnull Project project) {
+        Objects.requireNonNull(project, "project cannot be null");
         TravelAgentExtension globalExtension = project.getExtensions().create("travelAgent", TravelAgentExtension.class);
 
         globalExtension.prefer(project.findProperty("travelagent.language"),

@@ -105,6 +105,7 @@ public class TravelAgentExtension {
      * @param spec the spec to match failing trips.
      */
     public void knownFailing(Spec<Trip> spec) {
+        Objects.requireNonNull(spec, "spec cannot be null");
         filter = Specs.intersect(filter, Specs.negate(spec));
     }
 
@@ -116,6 +117,9 @@ public class TravelAgentExtension {
      * @param timeZone the time zone to force.
      */
     public void prefer(Object language, Object country, Object timeZone) {
+        Objects.requireNonNull(timeZone, "timeZone cannot be null");
+        Objects.requireNonNull(country, "country cannot be null");
+        Objects.requireNonNull(language, "language cannot be null");
         if (language != null) {
             filter = Specs.intersect(filter, trip -> trip.getLanguage().equals(language.toString()));
         }

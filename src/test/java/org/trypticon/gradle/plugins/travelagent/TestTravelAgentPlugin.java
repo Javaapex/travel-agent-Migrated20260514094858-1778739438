@@ -7,9 +7,9 @@ import org.gradle.testkit.runner.BuildResult;
 import org.gradle.testkit.runner.GradleRunner;
 import org.gradle.testkit.runner.TaskOutcome;
 import org.hamcrest.Matchers;
-import org.junit.Before;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.TemporaryFolder;
 
 import java.io.File;
@@ -33,7 +33,7 @@ public class TestTravelAgentPlugin {
 
     private File projectDir;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception
     {
         projectDir = temp.newFolder("test-project");
@@ -100,7 +100,7 @@ public class TestTravelAgentPlugin {
                 "apply<TravelAgentPlugin>()",
                 "",
                 "dependencies {",
-                "    \"testImplementation\"(\"junit:junit:4.12\")",
+                "    \"testImplementation\"(\"junit:junit:4.12
                 "    \"testImplementation\"(\"org.hamcrest:java-hamcrest:2.0.0.0\")",
                 "    \"testImplementation\"(\"org.hamcrest:hamcrest-junit:2.0.0.0\")",
                 "}",
@@ -120,7 +120,8 @@ public class TestTravelAgentPlugin {
                 "package acme;",
                 "",
                 "public class Something {",
-                "    public String manipulate(String value) {",
+                "    public String manipulate(String value) {
+        Objects.requireNonNull(value, "value cannot be null");",
                 "        return value.toLowerCase();", // Common bug
                 "    }",
                 "}");

@@ -13,6 +13,8 @@ group = "org.trypticon.gradle.plugins"
 version = "0.1.0"
 
 dependencies {
+    add("testImplementation", "org.mockito:mockito-junit-jupiter:5.11.0")
+    add("testImplementation", "org.junit.jupiter:junit-jupiter:5.10.2")
     "implementation"("com.google.guava:guava:27.0-jre")
 
     "testImplementation"(gradleTestKit())
@@ -47,4 +49,8 @@ tasks {
     check {
         dependsOn(jacocoTestCoverageVerification)
     }
+}
+
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    useJUnitPlatform()
 }
